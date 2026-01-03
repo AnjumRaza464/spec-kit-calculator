@@ -1,55 +1,39 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+# Python Calculator Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Type Safety (NON-NEGOTIABLE)
+All Python code MUST include complete type hints for function parameters and return values. Type checking with `mypy` (or equivalent) MUST pass without errors. Rationale: Type hints improve code clarity, enable early error detection, and facilitate maintainability in a dynamically-typed language.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Test-First Development (NON-NEGOTIABLE)
+Tests are written before implementation. TDD cycle strictly enforced: specification → test cases → user approval → test execution (red phase) → implementation (green phase) → refactoring. All calculator operations and edge cases MUST be covered by unit tests.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Dependency Clarity
+All dependencies are declared and managed via `uv`. No implicit or undocumented external libraries. Dev dependencies strictly separated from runtime dependencies. Rationale: Ensures reproducible builds and clear visibility into the project's dependency footprint.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Pure Functions
+Calculator operations SHOULD be pure functions (deterministic, no side effects) where possible. Operations MUST produce consistent results given identical inputs. Rationale: Pure functions are testable, composable, and easier to reason about.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Simple, Maintainable Code
+YAGNI principle enforced: do not add features, configuration, or abstraction for hypothetical future needs. Prefer straightforward implementation over premature generalization. Code complexity MUST be justified.
 
-### [PRINCIPLE_6_NAME]
+## Technical Standards
 
+**Language**: Python 3.8+
+**Package Manager**: `uv`
+**Type Checking**: Full coverage with `mypy` (or strict type checking tool)
+**Testing Framework**: pytest (or standard library unittest)
+**Code Style**: PEP 8 compliance; use ruff or similar linter if needed
 
-[PRINCIPLE__DESCRIPTION]
+## Development Workflow
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
-
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
-
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
-
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+1. **Specification First**: Feature requirements documented before implementation
+2. **Test-Driven Implementation**: Write tests, get approval, then implement
+3. **Type Safety Verification**: All code typed and passing static analysis
+4. **Minimal Viable Changes**: Implement exactly what is required; no refactoring or cleanup of unrelated code
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+All work MUST comply with the Core Principles (marked NON-NEGOTIABLE). Code reviews verify type completeness and test coverage. Amendments to this constitution require documentation of the rationale and impact analysis. The constitution supersedes all other practices and guidelines.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-01-03 | **Last Amended**: 2026-01-03
